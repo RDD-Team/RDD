@@ -1,0 +1,996 @@
+{
+ "created": "2026-12-08 20:14",
+ "script": "data/22_results_table.py",
+ "argv": [
+  "--work",
+  "work",
+  "--out",
+  "share/results_1208",
+  "--model",
+  "B1=b1,b1_s1,b1_home,b1_home_s1",
+  "--model",
+  "B2 (Zero-DCE)=b2",
+  "--model",
+  "B3 (image downscale)=b3",
+  "--model",
+  "Pilot v0=pilot_v0",
+  "--model",
+  "Proposal v1=proposal_v1,proposal_v1_s1,proposal_v1_home,proposal_v1_home_s1",
+  "--model",
+  "Abl. no color matching=abl_no_color_matching",
+  "--model",
+  "Abl. no blur=abl_no_gaussian_blur",
+  "--model",
+  "Abl. no sensor noise=abl_no_sensor_noise",
+  "--model",
+  "v2 (brightness match)=v2",
+  "--pc-base",
+  "lab=b1",
+  "--pc-base",
+  "home=b1_home",
+  "--note",
+  "B1 and Proposal v1: mean of 4 runs (2 PCs × 2 seeds); other models: single run",
+  "--note-ko",
+  "B1·제안 v1: 4회 평균(2 PC × 2 seed), 나머지: 1회 학습",
+  "--note-ko",
+  "나머지 모델의 B1 대비 차이·판정은 같은 PC 에서 학습한 B1 seed 0 기준 (연구실: B2·B3·Pilot v0 → B1 lab s0, 집: Abl 3종·v2 → B1 home s0)",
+  "--crosscheck",
+  "work/reports/compare3_val_b1_all_v2",
+  "work/reports/compare3_test_b1_all_v2",
+  "work/reports/compare3_val_home_b1base",
+  "work/reports/compare3_test_home_b1base",
+  "--crosscheck-seeds",
+  "work/reports/seeds_val_lab_home",
+  "work/reports/seeds_test_lab_home"
+ ],
+ "work": "work",
+ "conf": 0.21,
+ "boot": 2000,
+ "base": "B1",
+ "note": "B1 and Proposal v1: mean of 4 runs (2 PCs × 2 seeds); other models: single run",
+ "exclude_group": "V0F_20201230",
+ "targets_pp": {
+  "small_recall_gain": 5.0,
+  "max_drop": 2.0,
+  "small_ap50_gain": 3.0
+ },
+ "models": [
+  {
+   "label": "B1",
+   "exps": [
+    "b1",
+    "b1_s1",
+    "b1_home",
+    "b1_home_s1"
+   ]
+  },
+  {
+   "label": "B2 (Zero-DCE)",
+   "exps": [
+    "b2"
+   ]
+  },
+  {
+   "label": "B3 (image downscale)",
+   "exps": [
+    "b3"
+   ]
+  },
+  {
+   "label": "Pilot v0",
+   "exps": [
+    "pilot_v0"
+   ]
+  },
+  {
+   "label": "Proposal v1",
+   "exps": [
+    "proposal_v1",
+    "proposal_v1_s1",
+    "proposal_v1_home",
+    "proposal_v1_home_s1"
+   ]
+  },
+  {
+   "label": "Abl. no color matching",
+   "exps": [
+    "abl_no_color_matching"
+   ]
+  },
+  {
+   "label": "Abl. no blur",
+   "exps": [
+    "abl_no_gaussian_blur"
+   ]
+  },
+  {
+   "label": "Abl. no sensor noise",
+   "exps": [
+    "abl_no_sensor_noise"
+   ]
+  },
+  {
+   "label": "v2 (brightness match)",
+   "exps": [
+    "v2"
+   ]
+  }
+ ],
+ "pc_base": {
+  "lab": "b1",
+  "home": "b1_home"
+ },
+ "note_ko": [
+  "B1·제안 v1: 4회 평균(2 PC × 2 seed), 나머지: 1회 학습",
+  "나머지 모델의 B1 대비 차이·판정은 같은 PC 에서 학습한 B1 seed 0 기준 (연구실: B2·B3·Pilot v0 → B1 lab s0, 집: Abl 3종·v2 → B1 home s0)"
+ ],
+ "refs": {
+  "val": {
+   "val": {
+    "B3 (image downscale)": {
+     "label": "B1 lab s0",
+     "evals": [
+      "b1_val"
+     ]
+    },
+    "Pilot v0": {
+     "label": "B1 lab s0",
+     "evals": [
+      "b1_val"
+     ]
+    },
+    "Proposal v1": {
+     "label": "B1 mean (4 runs)",
+     "evals": [
+      "b1_val",
+      "b1_s1_val",
+      "b1_home_val",
+      "b1_home_s1_val"
+     ]
+    },
+    "Abl. no color matching": {
+     "label": "B1 home s0",
+     "evals": [
+      "b1_home_val"
+     ]
+    },
+    "Abl. no blur": {
+     "label": "B1 home s0",
+     "evals": [
+      "b1_home_val"
+     ]
+    },
+    "Abl. no sensor noise": {
+     "label": "B1 home s0",
+     "evals": [
+      "b1_home_val"
+     ]
+    },
+    "v2 (brightness match)": {
+     "label": "B1 home s0",
+     "evals": [
+      "b1_home_val"
+     ]
+    }
+   }
+  },
+  "test": {
+   "test": {
+    "B2 (Zero-DCE)": {
+     "label": "B1 lab s0",
+     "evals": [
+      "b1_test"
+     ]
+    },
+    "B3 (image downscale)": {
+     "label": "B1 lab s0",
+     "evals": [
+      "b1_test"
+     ]
+    },
+    "Pilot v0": {
+     "label": "B1 lab s0",
+     "evals": [
+      "b1_test"
+     ]
+    },
+    "Proposal v1": {
+     "label": "B1 mean (4 runs)",
+     "evals": [
+      "b1_test",
+      "b1_s1_test",
+      "b1_home_test",
+      "b1_home_s1_test"
+     ]
+    },
+    "Abl. no color matching": {
+     "label": "B1 home s0",
+     "evals": [
+      "b1_home_test"
+     ]
+    },
+    "Abl. no blur": {
+     "label": "B1 home s0",
+     "evals": [
+      "b1_home_test"
+     ]
+    },
+    "Abl. no sensor noise": {
+     "label": "B1 home s0",
+     "evals": [
+      "b1_home_test"
+     ]
+    },
+    "v2 (brightness match)": {
+     "label": "B1 home s0",
+     "evals": [
+      "b1_home_test"
+     ]
+    }
+   },
+   "test_wo_V0F_20201230": {
+    "B2 (Zero-DCE)": {
+     "label": "B1 lab s0",
+     "evals": [
+      "b1_test"
+     ]
+    },
+    "B3 (image downscale)": {
+     "label": "B1 lab s0",
+     "evals": [
+      "b1_test"
+     ]
+    },
+    "Pilot v0": {
+     "label": "B1 lab s0",
+     "evals": [
+      "b1_test"
+     ]
+    },
+    "Proposal v1": {
+     "label": "B1 mean (4 runs)",
+     "evals": [
+      "b1_test",
+      "b1_s1_test",
+      "b1_home_test",
+      "b1_home_s1_test"
+     ]
+    },
+    "Abl. no color matching": {
+     "label": "B1 home s0",
+     "evals": [
+      "b1_home_test"
+     ]
+    },
+    "Abl. no blur": {
+     "label": "B1 home s0",
+     "evals": [
+      "b1_home_test"
+     ]
+    },
+    "Abl. no sensor noise": {
+     "label": "B1 home s0",
+     "evals": [
+      "b1_home_test"
+     ]
+    },
+    "v2 (brightness match)": {
+     "label": "B1 home s0",
+     "evals": [
+      "b1_home_test"
+     ]
+    }
+   }
+  }
+ },
+ "splits": {
+  "val": {
+   "present": [
+    {
+     "label": "B1",
+     "evals": [
+      "b1_val",
+      "b1_s1_val",
+      "b1_home_val",
+      "b1_home_s1_val"
+     ]
+    },
+    {
+     "label": "B3 (image downscale)",
+     "evals": [
+      "b3_val"
+     ]
+    },
+    {
+     "label": "Pilot v0",
+     "evals": [
+      "pilot_v0_val"
+     ]
+    },
+    {
+     "label": "Proposal v1",
+     "evals": [
+      "proposal_v1_val",
+      "proposal_v1_s1_val",
+      "proposal_v1_home_val",
+      "proposal_v1_home_s1_val"
+     ]
+    },
+    {
+     "label": "Abl. no color matching",
+     "evals": [
+      "abl_no_color_matching_val"
+     ]
+    },
+    {
+     "label": "Abl. no blur",
+     "evals": [
+      "abl_no_gaussian_blur_val"
+     ]
+    },
+    {
+     "label": "Abl. no sensor noise",
+     "evals": [
+      "abl_no_sensor_noise_val"
+     ]
+    },
+    {
+     "label": "v2 (brightness match)",
+     "evals": [
+      "v2_val"
+     ]
+    }
+   ],
+   "not_evaluated": [
+    "B2 (Zero-DCE)"
+   ],
+   "evals": {
+    "b1_val": {
+     "model_sha1": "119b7c1f1301",
+     "names_sha1": "763e578cd3f7",
+     "created": "2026-11-11T10:12:12",
+     "image_root": null
+    },
+    "b1_s1_val": {
+     "model_sha1": "d604a6089a15",
+     "names_sha1": "763e578cd3f7",
+     "created": "2026-12-07T21:41:51",
+     "image_root": null
+    },
+    "b1_home_val": {
+     "model_sha1": "543dbee0ca51",
+     "names_sha1": "763e578cd3f7",
+     "created": "2026-12-08T19:29:59",
+     "image_root": null
+    },
+    "b1_home_s1_val": {
+     "model_sha1": "adbd6a129930",
+     "names_sha1": "763e578cd3f7",
+     "created": "2026-12-08T19:36:08",
+     "image_root": null
+    },
+    "b3_val": {
+     "model_sha1": "f97095d267b2",
+     "names_sha1": "763e578cd3f7",
+     "created": "2026-11-27T06:28:18",
+     "image_root": null
+    },
+    "pilot_v0_val": {
+     "model_sha1": "fb6dfdede020",
+     "names_sha1": "763e578cd3f7",
+     "created": "2026-11-29T13:24:04",
+     "image_root": null
+    },
+    "proposal_v1_val": {
+     "model_sha1": "7396c9eadc6e",
+     "names_sha1": "763e578cd3f7",
+     "created": "2026-12-03T12:01:08",
+     "image_root": null
+    },
+    "proposal_v1_s1_val": {
+     "model_sha1": "4c8a25936b12",
+     "names_sha1": "763e578cd3f7",
+     "created": "2026-12-07T21:48:01",
+     "image_root": null
+    },
+    "proposal_v1_home_val": {
+     "model_sha1": "c21768c92b74",
+     "names_sha1": "763e578cd3f7",
+     "created": "2026-12-05T01:59:51",
+     "image_root": null
+    },
+    "proposal_v1_home_s1_val": {
+     "model_sha1": "4b3545a28b6e",
+     "names_sha1": "763e578cd3f7",
+     "created": "2026-12-08T19:42:17",
+     "image_root": null
+    },
+    "abl_no_color_matching_val": {
+     "model_sha1": "85d5a13f3ab3",
+     "names_sha1": "763e578cd3f7",
+     "created": "2026-12-04T16:25:16",
+     "image_root": null
+    },
+    "abl_no_gaussian_blur_val": {
+     "model_sha1": "52037b783961",
+     "names_sha1": "763e578cd3f7",
+     "created": "2026-12-04T16:31:23",
+     "image_root": null
+    },
+    "abl_no_sensor_noise_val": {
+     "model_sha1": "37da3027b7ed",
+     "names_sha1": "763e578cd3f7",
+     "created": "2026-12-04T16:37:32",
+     "image_root": null
+    },
+    "v2_val": {
+     "model_sha1": "5907c38f7d45",
+     "names_sha1": "763e578cd3f7",
+     "created": "2026-12-05T22:05:17",
+     "image_root": null
+    }
+   },
+   "runs": {
+    "b1_val": {
+     "eval": "b1_val",
+     "model": "work/runs/b1_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "119b7c1f1301",
+     "run_dir": "work/runs/b1_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "x-B650M-K",
+     "gpu": "NVIDIA GeForce RTX 4060 Ti",
+     "place": "lab",
+     "image_root": ""
+    },
+    "b1_s1_val": {
+     "eval": "b1_s1_val",
+     "model": "work/runs/b1_s1_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "d604a6089a15",
+     "run_dir": "work/runs/b1_s1_yolo26s_img1280_e50",
+     "seed": 1,
+     "host": "x-B650M-K",
+     "gpu": "NVIDIA GeForce RTX 4060 Ti",
+     "place": "lab",
+     "image_root": ""
+    },
+    "b1_home_val": {
+     "eval": "b1_home_val",
+     "model": "work/runs/b1_home_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "543dbee0ca51",
+     "run_dir": "work/runs/b1_home_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "seunghun-pc",
+     "gpu": "NVIDIA GeForce RTX 5070 Ti",
+     "place": "home",
+     "image_root": ""
+    },
+    "b1_home_s1_val": {
+     "eval": "b1_home_s1_val",
+     "model": "work/runs/b1_home_s1_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "adbd6a129930",
+     "run_dir": "work/runs/b1_home_s1_yolo26s_img1280_e50",
+     "seed": 1,
+     "host": "seunghun-pc",
+     "gpu": "NVIDIA GeForce RTX 5070 Ti",
+     "place": "home",
+     "image_root": ""
+    },
+    "b3_val": {
+     "eval": "b3_val",
+     "model": "work/runs/b3_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "f97095d267b2",
+     "run_dir": "work/runs/b3_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "x-B650M-K",
+     "gpu": "NVIDIA GeForce RTX 4060 Ti",
+     "place": "lab",
+     "image_root": ""
+    },
+    "pilot_v0_val": {
+     "eval": "pilot_v0_val",
+     "model": "work/runs/pilot_v0_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "fb6dfdede020",
+     "run_dir": "work/runs/pilot_v0_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "x-B650M-K",
+     "gpu": "NVIDIA GeForce RTX 4060 Ti",
+     "place": "lab",
+     "image_root": ""
+    },
+    "proposal_v1_val": {
+     "eval": "proposal_v1_val",
+     "model": "work/runs/proposal_v1_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "7396c9eadc6e",
+     "run_dir": "work/runs/proposal_v1_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "x-B650M-K",
+     "gpu": "NVIDIA GeForce RTX 4060 Ti",
+     "place": "lab",
+     "image_root": ""
+    },
+    "proposal_v1_s1_val": {
+     "eval": "proposal_v1_s1_val",
+     "model": "work/runs/proposal_v1_s1_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "4c8a25936b12",
+     "run_dir": "work/runs/proposal_v1_s1_yolo26s_img1280_e50",
+     "seed": 1,
+     "host": "x-B650M-K",
+     "gpu": "NVIDIA GeForce RTX 4060 Ti",
+     "place": "lab",
+     "image_root": ""
+    },
+    "proposal_v1_home_val": {
+     "eval": "proposal_v1_home_val",
+     "model": "work/runs/proposal_v1_home_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "c21768c92b74",
+     "run_dir": "work/runs/proposal_v1_home_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "seunghun-pc",
+     "gpu": "NVIDIA GeForce RTX 5070 Ti",
+     "place": "home",
+     "image_root": ""
+    },
+    "proposal_v1_home_s1_val": {
+     "eval": "proposal_v1_home_s1_val",
+     "model": "work/runs/proposal_v1_home_s1_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "4b3545a28b6e",
+     "run_dir": "work/runs/proposal_v1_home_s1_yolo26s_img1280_e50",
+     "seed": 1,
+     "host": "seunghun-pc",
+     "gpu": "NVIDIA GeForce RTX 5070 Ti",
+     "place": "home",
+     "image_root": ""
+    },
+    "abl_no_color_matching_val": {
+     "eval": "abl_no_color_matching_val",
+     "model": "work/runs/abl_no_color_matching_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "85d5a13f3ab3",
+     "run_dir": "work/runs/abl_no_color_matching_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "seunghun-pc",
+     "gpu": "NVIDIA GeForce RTX 5070 Ti",
+     "place": "home",
+     "image_root": ""
+    },
+    "abl_no_gaussian_blur_val": {
+     "eval": "abl_no_gaussian_blur_val",
+     "model": "work/runs/abl_no_gaussian_blur_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "52037b783961",
+     "run_dir": "work/runs/abl_no_gaussian_blur_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "seunghun-pc",
+     "gpu": "NVIDIA GeForce RTX 5070 Ti",
+     "place": "home",
+     "image_root": ""
+    },
+    "abl_no_sensor_noise_val": {
+     "eval": "abl_no_sensor_noise_val",
+     "model": "work/runs/abl_no_sensor_noise_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "37da3027b7ed",
+     "run_dir": "work/runs/abl_no_sensor_noise_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "seunghun-pc",
+     "gpu": "NVIDIA GeForce RTX 5070 Ti",
+     "place": "home",
+     "image_root": ""
+    },
+    "v2_val": {
+     "eval": "v2_val",
+     "model": "work/runs/v2_brightness_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "5907c38f7d45",
+     "run_dir": "work/runs/v2_brightness_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "seunghun-pc",
+     "gpu": "NVIDIA GeForce RTX 5070 Ti",
+     "place": "home",
+     "image_root": ""
+    }
+   },
+   "sets": {
+    "val": {
+     "n_img": 37367,
+     "n_gt": 143468,
+     "n_groups": 13,
+     "n_gt_by": {
+      "all": 143468,
+      "S": 51617,
+      "XS": 12124,
+      "S16": 39493,
+      "M": 72703,
+      "L": 19148
+     }
+    }
+   }
+  },
+  "test": {
+   "present": [
+    {
+     "label": "B1",
+     "evals": [
+      "b1_test",
+      "b1_s1_test",
+      "b1_home_test",
+      "b1_home_s1_test"
+     ]
+    },
+    {
+     "label": "B2 (Zero-DCE)",
+     "evals": [
+      "b2_test"
+     ]
+    },
+    {
+     "label": "B3 (image downscale)",
+     "evals": [
+      "b3_test"
+     ]
+    },
+    {
+     "label": "Pilot v0",
+     "evals": [
+      "pilot_v0_test"
+     ]
+    },
+    {
+     "label": "Proposal v1",
+     "evals": [
+      "proposal_v1_test",
+      "proposal_v1_s1_test",
+      "proposal_v1_home_test",
+      "proposal_v1_home_s1_test"
+     ]
+    },
+    {
+     "label": "Abl. no color matching",
+     "evals": [
+      "abl_no_color_matching_test"
+     ]
+    },
+    {
+     "label": "Abl. no blur",
+     "evals": [
+      "abl_no_gaussian_blur_test"
+     ]
+    },
+    {
+     "label": "Abl. no sensor noise",
+     "evals": [
+      "abl_no_sensor_noise_test"
+     ]
+    },
+    {
+     "label": "v2 (brightness match)",
+     "evals": [
+      "v2_test"
+     ]
+    }
+   ],
+   "not_evaluated": [],
+   "evals": {
+    "b1_test": {
+     "model_sha1": "119b7c1f1301",
+     "names_sha1": "8c2409ea9a2e",
+     "created": "2026-12-05T02:09:26",
+     "image_root": null
+    },
+    "b1_s1_test": {
+     "model_sha1": "d604a6089a15",
+     "names_sha1": "8c2409ea9a2e",
+     "created": "2026-12-07T21:57:41",
+     "image_root": null
+    },
+    "b1_home_test": {
+     "model_sha1": "543dbee0ca51",
+     "names_sha1": "8c2409ea9a2e",
+     "created": "2026-12-08T19:51:51",
+     "image_root": null
+    },
+    "b1_home_s1_test": {
+     "model_sha1": "adbd6a129930",
+     "names_sha1": "8c2409ea9a2e",
+     "created": "2026-12-08T20:01:26",
+     "image_root": null
+    },
+    "b2_test": {
+     "model_sha1": "119b7c1f1301",
+     "names_sha1": "8c2409ea9a2e",
+     "created": "2026-12-05T02:17:43",
+     "image_root": "work/b2_test_zerodce"
+    },
+    "b3_test": {
+     "model_sha1": "f97095d267b2",
+     "names_sha1": "8c2409ea9a2e",
+     "created": "2026-12-05T02:27:20",
+     "image_root": null
+    },
+    "pilot_v0_test": {
+     "model_sha1": "fb6dfdede020",
+     "names_sha1": "8c2409ea9a2e",
+     "created": "2026-12-05T02:36:56",
+     "image_root": null
+    },
+    "proposal_v1_test": {
+     "model_sha1": "7396c9eadc6e",
+     "names_sha1": "8c2409ea9a2e",
+     "created": "2026-12-05T02:46:33",
+     "image_root": null
+    },
+    "proposal_v1_s1_test": {
+     "model_sha1": "4c8a25936b12",
+     "names_sha1": "8c2409ea9a2e",
+     "created": "2026-12-07T22:07:17",
+     "image_root": null
+    },
+    "proposal_v1_home_test": {
+     "model_sha1": "c21768c92b74",
+     "names_sha1": "8c2409ea9a2e",
+     "created": "2026-12-05T03:25:04",
+     "image_root": null
+    },
+    "proposal_v1_home_s1_test": {
+     "model_sha1": "4b3545a28b6e",
+     "names_sha1": "8c2409ea9a2e",
+     "created": "2026-12-08T20:11:01",
+     "image_root": null
+    },
+    "abl_no_color_matching_test": {
+     "model_sha1": "85d5a13f3ab3",
+     "names_sha1": "8c2409ea9a2e",
+     "created": "2026-12-05T02:56:11",
+     "image_root": null
+    },
+    "abl_no_gaussian_blur_test": {
+     "model_sha1": "52037b783961",
+     "names_sha1": "8c2409ea9a2e",
+     "created": "2026-12-05T03:05:48",
+     "image_root": null
+    },
+    "abl_no_sensor_noise_test": {
+     "model_sha1": "37da3027b7ed",
+     "names_sha1": "8c2409ea9a2e",
+     "created": "2026-12-05T03:15:26",
+     "image_root": null
+    },
+    "v2_test": {
+     "model_sha1": "5907c38f7d45",
+     "names_sha1": "8c2409ea9a2e",
+     "created": "2026-12-05T22:14:55",
+     "image_root": null
+    }
+   },
+   "runs": {
+    "b1_test": {
+     "eval": "b1_test",
+     "model": "work/runs/b1_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "119b7c1f1301",
+     "run_dir": "work/runs/b1_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "x-B650M-K",
+     "gpu": "NVIDIA GeForce RTX 4060 Ti",
+     "place": "lab",
+     "image_root": ""
+    },
+    "b1_s1_test": {
+     "eval": "b1_s1_test",
+     "model": "work/runs/b1_s1_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "d604a6089a15",
+     "run_dir": "work/runs/b1_s1_yolo26s_img1280_e50",
+     "seed": 1,
+     "host": "x-B650M-K",
+     "gpu": "NVIDIA GeForce RTX 4060 Ti",
+     "place": "lab",
+     "image_root": ""
+    },
+    "b1_home_test": {
+     "eval": "b1_home_test",
+     "model": "work/runs/b1_home_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "543dbee0ca51",
+     "run_dir": "work/runs/b1_home_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "seunghun-pc",
+     "gpu": "NVIDIA GeForce RTX 5070 Ti",
+     "place": "home",
+     "image_root": ""
+    },
+    "b1_home_s1_test": {
+     "eval": "b1_home_s1_test",
+     "model": "work/runs/b1_home_s1_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "adbd6a129930",
+     "run_dir": "work/runs/b1_home_s1_yolo26s_img1280_e50",
+     "seed": 1,
+     "host": "seunghun-pc",
+     "gpu": "NVIDIA GeForce RTX 5070 Ti",
+     "place": "home",
+     "image_root": ""
+    },
+    "b2_test": {
+     "eval": "b2_test",
+     "model": "work/runs/b1_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "119b7c1f1301",
+     "run_dir": "work/runs/b1_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "x-B650M-K",
+     "gpu": "NVIDIA GeForce RTX 4060 Ti",
+     "place": "lab",
+     "image_root": "work/b2_test_zerodce"
+    },
+    "b3_test": {
+     "eval": "b3_test",
+     "model": "work/runs/b3_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "f97095d267b2",
+     "run_dir": "work/runs/b3_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "x-B650M-K",
+     "gpu": "NVIDIA GeForce RTX 4060 Ti",
+     "place": "lab",
+     "image_root": ""
+    },
+    "pilot_v0_test": {
+     "eval": "pilot_v0_test",
+     "model": "work/runs/pilot_v0_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "fb6dfdede020",
+     "run_dir": "work/runs/pilot_v0_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "x-B650M-K",
+     "gpu": "NVIDIA GeForce RTX 4060 Ti",
+     "place": "lab",
+     "image_root": ""
+    },
+    "proposal_v1_test": {
+     "eval": "proposal_v1_test",
+     "model": "work/runs/proposal_v1_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "7396c9eadc6e",
+     "run_dir": "work/runs/proposal_v1_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "x-B650M-K",
+     "gpu": "NVIDIA GeForce RTX 4060 Ti",
+     "place": "lab",
+     "image_root": ""
+    },
+    "proposal_v1_s1_test": {
+     "eval": "proposal_v1_s1_test",
+     "model": "work/runs/proposal_v1_s1_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "4c8a25936b12",
+     "run_dir": "work/runs/proposal_v1_s1_yolo26s_img1280_e50",
+     "seed": 1,
+     "host": "x-B650M-K",
+     "gpu": "NVIDIA GeForce RTX 4060 Ti",
+     "place": "lab",
+     "image_root": ""
+    },
+    "proposal_v1_home_test": {
+     "eval": "proposal_v1_home_test",
+     "model": "work/runs/proposal_v1_home_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "c21768c92b74",
+     "run_dir": "work/runs/proposal_v1_home_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "seunghun-pc",
+     "gpu": "NVIDIA GeForce RTX 5070 Ti",
+     "place": "home",
+     "image_root": ""
+    },
+    "proposal_v1_home_s1_test": {
+     "eval": "proposal_v1_home_s1_test",
+     "model": "work/runs/proposal_v1_home_s1_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "4b3545a28b6e",
+     "run_dir": "work/runs/proposal_v1_home_s1_yolo26s_img1280_e50",
+     "seed": 1,
+     "host": "seunghun-pc",
+     "gpu": "NVIDIA GeForce RTX 5070 Ti",
+     "place": "home",
+     "image_root": ""
+    },
+    "abl_no_color_matching_test": {
+     "eval": "abl_no_color_matching_test",
+     "model": "work/runs/abl_no_color_matching_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "85d5a13f3ab3",
+     "run_dir": "work/runs/abl_no_color_matching_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "seunghun-pc",
+     "gpu": "NVIDIA GeForce RTX 5070 Ti",
+     "place": "home",
+     "image_root": ""
+    },
+    "abl_no_gaussian_blur_test": {
+     "eval": "abl_no_gaussian_blur_test",
+     "model": "work/runs/abl_no_gaussian_blur_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "52037b783961",
+     "run_dir": "work/runs/abl_no_gaussian_blur_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "seunghun-pc",
+     "gpu": "NVIDIA GeForce RTX 5070 Ti",
+     "place": "home",
+     "image_root": ""
+    },
+    "abl_no_sensor_noise_test": {
+     "eval": "abl_no_sensor_noise_test",
+     "model": "work/runs/abl_no_sensor_noise_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "37da3027b7ed",
+     "run_dir": "work/runs/abl_no_sensor_noise_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "seunghun-pc",
+     "gpu": "NVIDIA GeForce RTX 5070 Ti",
+     "place": "home",
+     "image_root": ""
+    },
+    "v2_test": {
+     "eval": "v2_test",
+     "model": "work/runs/v2_brightness_yolo26s_img1280_e50/weights/best.pt",
+     "model_sha1": "5907c38f7d45",
+     "run_dir": "work/runs/v2_brightness_yolo26s_img1280_e50",
+     "seed": 0,
+     "host": "seunghun-pc",
+     "gpu": "NVIDIA GeForce RTX 5070 Ti",
+     "place": "home",
+     "image_root": ""
+    }
+   },
+   "sets": {
+    "test": {
+     "n_img": 60489,
+     "n_gt": 116062,
+     "n_groups": 16,
+     "n_gt_by": {
+      "all": 116062,
+      "S": 32923,
+      "XS": 9107,
+      "S16": 23816,
+      "M": 61815,
+      "L": 21324
+     }
+    },
+    "test_wo_V0F_20201230": {
+     "n_img": 48534,
+     "n_gt": 70804,
+     "n_groups": 15,
+     "n_gt_by": {
+      "all": 70804,
+      "S": 10224,
+      "XS": 897,
+      "S16": 9327,
+      "M": 45868,
+      "L": 14712
+     }
+    }
+   }
+  }
+ },
+ "crosscheck": [
+  {
+   "dir": "work/reports/compare3_val_b1_all_v2",
+   "cells": 228,
+   "judgments": 8
+  },
+  {
+   "dir": "work/reports/compare3_test_b1_all_v2",
+   "cells": 564,
+   "judgments": 24
+  },
+  {
+   "dir": "work/reports/compare3_val_home_b1base",
+   "cells": 216,
+   "judgments": 16
+  },
+  {
+   "dir": "work/reports/compare3_test_home_b1base",
+   "cells": 432,
+   "judgments": 32
+  },
+  {
+   "dir": "work/reports/seeds_val_lab_home",
+   "cells": 72,
+   "judgments": 4
+  },
+  {
+   "dir": "work/reports/seeds_test_lab_home",
+   "cells": 144,
+   "judgments": 8
+  }
+ ],
+ "tables": [
+  "results_val",
+  "results_test",
+  "results_test_wo_V0F_20201230"
+ ],
+ "figure": "figures/test_small_recall.png"
+}

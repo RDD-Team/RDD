@@ -1,0 +1,32 @@
+{
+ "group": "day",
+ "ratios": {
+  "train": 0.7,
+  "val": 0.15,
+  "test": 0.15
+ },
+ "seed": 42,
+ "created": "2026-11-08T13:00:33",
+ "updated": "2026-11-08T17:25:37",
+ "n_groups": {
+  "train": 210,
+  "test": 17,
+  "val": 15
+ },
+ "n_images": {
+  "train": 456222,
+  "val": 76552,
+  "test": 106658
+ },
+ "n_debris_images": {
+  "train": 233734,
+  "val": 66872,
+  "test": 52159
+ },
+ "test_sha1": "bf27d811b97c",
+ "list_sha1": {
+  "train": "1065509d912f",
+  "val": "97ebefca2874",
+  "test": "bf27d811b97c"
+ }
+}
