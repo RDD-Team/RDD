@@ -1,0 +1,4 @@
+pillow
+# 이후 단계(YOLO 변환·학습·통계 그림)용
+ultralytics
+matplotlib
