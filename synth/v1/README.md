@@ -47,3 +47,14 @@ python synth/v1/variants.py "<생성한 v1 ZIP>" "<팀 데이터 루트>"
 기본 실행은 XS/S 스모크 테스트와 20장 검토본을 생성합니다. QC 요약에서 출처, 라벨 보존, 크기별 수량을 확인합니다. 요소별 실행은 v1의 배치와 시드를 그대로 쓰고 색 맞춤, 센서 노이즈, 가우시안 블러를 각각 하나씩 끈 ZIP을 생성합니다. 기존 결과와 바이트 단위 비교를 하려면 기록된 SegFormer 리비전, 장치, Python 패키지 버전과 JPEG 인코더를 대조합니다.
 
 실험표에서 B2는 Zero-DCE이고, 합성 학습 실험은 합성 v1 또는 제안으로 표기합니다.
+
+### 합성 v2 밝기 비교
+
+`no_sensor_noise` ZIP을 대조군으로 사용합니다. XS/S 객체의 밝기만 조정하며 JPEG 품질 92, 배치 및 라벨을 재사용합니다. 전체 패키지 생성 전에 같은 명령에 `--limit 2`를 붙여 별도 스모크 ZIP으로 검증할 수 있습니다.
+
+```bash
+python synth/v1/run_v2_brightness.py "<팀 데이터 루트>" "<v1 ZIP>" "<no_sensor_noise ZIP>" "<새 v2 ZIP 경로>"
+python -m zipfile -t "<새 v2 ZIP 경로>"
+```
+
+`variant_config.json`에 JPEG 디코딩 후의 부호 있는 밝기 차와 오프셋을 기록합니다. 목표는 +7.7이며 오프셋은 ±48로 제한합니다.
