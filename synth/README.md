@@ -19,3 +19,7 @@ python synth/v1/variants.py /path/to/synthesis_v1_train_2000_<id>.zip /path/to/r
 프로젝트 루트의 `synth/`에는 팀 배포본의 `for_sumin.zip`, `b1_splits_for_sumin.zip`, `corner_cases_for_sumin.zip`, 승인된 `object_bank_v1/`과 `runtime_checkpoints/stepv02_pilot_*/V0_BACKGROUND_PLAN.csv`가 필요합니다. 전체 B1 라벨이 별도 ZIP에 있으면 `--train-labels-zip`을 지정합니다. 생성 코드와 결과의 설정·해시를 함께 보관합니다. 요소별 실행은 기준 이미지 재현 해시를 검증하므로 본편과 같은 환경에서 실행합니다.
 
 [패키징 명칭 정정](reports/packaging-names.md)
+
+## 실험 노트북
+
+[SAM 추출·객체 뱅크 구축·합성 v0 노트북](notebooks/README.md)과 [객체 뱅크 검수 집계](reports/object_bank_v1/README.md)를 참고합니다.
